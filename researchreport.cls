@@ -1,7 +1,7 @@
 % researchreport.cls : bilingual (Persian/English) research report class.
 % Writers never need to edit this file. Settings live in config/.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{researchreport}[2026/12/24 v2.0.1 Bilingual research report]
+\ProvidesClass{researchreport}[2026/12/24 v2.0.2 Bilingual research report]
 
 \newif\ifrr@final
 \newif\ifrr@strictfonts

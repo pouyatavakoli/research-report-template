@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 (24/12/2026)
+
+- Tables work with TeX Live 2026.
+
 ## 2.0.1 (24/12/2026)
 
 - Fewer overfull lines in long Persian paragraphs.

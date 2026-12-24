@@ -1,6 +1,8 @@
 % xepersian, fonts and language switching. Loaded after all other packages.
 \ProvidesPackage{template/rr-language}
 \RequirePackage{xepersian}
+% bidi still calls this tagged-PDF marker, which LaTeX removed in June 2026.
+\providecommand{\UseMathForPositioningText}{}
 
 % ---------- Fonts ----------
 % Search order: fonts/ folder, installed system font, free fallback.
