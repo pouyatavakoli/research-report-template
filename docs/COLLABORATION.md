@@ -48,7 +48,7 @@ To back out: `git rebase --abort`.
 | Not uploaded | Why |
 |---|---|
 | `build/` | Recreated on every build |
-| Font files | Many are licensed |
+| Font files, except Vazirmatn | Many are licensed |
 | `papers/` | Source PDFs are usually under copyright |
 | `private/` | Your own notes |
 

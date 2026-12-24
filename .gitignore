@@ -17,12 +17,13 @@ build/
 *.xdv
 /main.pdf
 
-# Fonts: many are licensed, so install them locally
+# Fonts: many are licensed, so install them locally (Vazirmatn is free)
 *.ttf
 *.otf
 *.ttc
 *.woff
 *.woff2
+!/fonts/Vazirmatn-*.ttf
 
 # Kept on your machine only: source papers and personal notes
 /papers/

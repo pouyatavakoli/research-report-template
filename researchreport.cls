@@ -1,7 +1,7 @@
 % researchreport.cls : bilingual (Persian/English) research report class.
 % Writers never need to edit this file. Settings live in config/.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{researchreport}[2026/12/24 v2.0.2 Bilingual research report]
+\ProvidesClass{researchreport}[2026/12/24 v2.1.0 Bilingual research report]
 
 \newif\ifrr@final
 \newif\ifrr@strictfonts
@@ -14,10 +14,12 @@
 
 % ---------- Theme: defaults, overridden by config/theme.tex ----------
 \newcommand{\reportaccent}[1]{\def\rr@accent{#1}}
-\newcommand{\reportfonts}[2]{\def\rr@fafontname{#1}\def\rr@enfontname{#2}}
+% \reportfonts[Persian size relative to English]{Persian}{English}
+\newcommand{\reportfonts}[3][1.1667]{%
+  \def\rr@fascale{#1}\def\rr@fafontname{#2}\def\rr@enfontname{#3}}
 \newcommand{\reportchapterword}[2]{\def\rr@chapfa{#1}\def\rr@chapen{#2}}
 \reportaccent{1F4E79}
-\reportfonts{B Nazanin}{Times New Roman}
+\reportfonts[0.95]{Vazirmatn}{Times New Roman}
 \reportchapterword{فصل}{Chapter}
 \InputIfFileExists{config/theme.tex}{}{}
 

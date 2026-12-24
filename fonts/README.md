@@ -1,7 +1,12 @@
 # Fonts
 
-Fonts installed on your system are found automatically, so this folder can stay empty.
+**Vazirmatn** 33.003 by Saber Rastikerdar and contributors is included under the [SIL Open Font Licence](OFL.txt). Source: [rastikerdar/vazirmatn](https://github.com/rastikerdar/vazirmatn).
 
-To use a Persian font without installing it, copy it here. Name it after the font chosen in `config/theme.tex`, without spaces: `BNazanin.ttf` and `BNazaninBold.ttf` for "B Nazanin".
+Fonts installed on your system are found automatically. To use another Persian font without installing it, copy it here, named after the font in `config/theme.tex` without spaces:
 
-Git ignores font files, because many of them are licensed.
+| Font | Files |
+|---|---|
+| Vazirmatn | `Vazirmatn-Regular.ttf`, `Vazirmatn-Bold.ttf` |
+| B Nazanin | `BNazanin.ttf`, `BNazaninBold.ttf` |
+
+Git ignores every font here except Vazirmatn, because many are licensed.

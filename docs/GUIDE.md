@@ -18,12 +18,20 @@ sudo apt install texlive-xetex texlive-lang-arabic texlive-science texlive-bibte
 
 ### Fonts
 
-The defaults are **B Nazanin** (Persian) and **Times New Roman** (English). Neither is included, because both have their own licences.
+The defaults are **Vazirmatn** (Persian) and **Times New Roman** (English).
 
-- **B Nazanin:** install it on your system. On Linux, copy it to `~/.local/share/fonts` and run `fc-cache -f`. You can also put the files in [`fonts/`](../fonts/README.md).
-- **Times New Roman:** already present on Windows and macOS. On Ubuntu and Debian: `sudo apt install ttf-mscorefonts-installer`.
+- **Vazirmatn** is free and included in `fonts/`. There is nothing to install.
+- **Times New Roman** is already present on Windows and macOS. On Ubuntu and Debian: `sudo apt install ttf-mscorefonts-installer`. Without it, the free TeX Gyre Termes is used, which looks very similar.
 
-If a font is missing, the build uses a free substitute (Amiri, TeX Gyre Termes) and prints a warning. **Line and page breaks will differ.** For a final version, add `strictfonts` so that the build stops instead:
+**To use another Persian font,** such as B Nazanin, change one line in `config/theme.tex`:
+
+```latex
+\reportfonts{B Nazanin}{Times New Roman}
+```
+
+Then install the font on your system (on Linux, copy it to `~/.local/share/fonts` and run `fc-cache -f`) or put its files in [`fonts/`](../fonts/README.md). B Nazanin is not included, because it has its own licence.
+
+If a font is missing, the build uses a free substitute and prints a warning. **Line and page breaks will differ.** For a final version, add `strictfonts` so that the build stops instead:
 
 ```latex
 \documentclass[final,strictfonts]{researchreport}
@@ -59,7 +67,7 @@ The PDF is `build/main.pdf`. In any other editor, choose **XeLaTeX** as the comp
 | Command | Use |
 |---|---|
 | `\reportaccent{1F4E79}` | Colour of headings, rules and caption labels |
-| `\reportfonts{Persian}{English}` | Font names as your system lists them |
+| `\reportfonts[size]{Persian}{English}` | Font names as your system lists them. The optional size scales Persian against English: 0.95 suits Vazirmatn, and the default 1.1667 suits B Nazanin. |
 | `\reportchapterword{فصل}{Chapter}` | What a chapter is called |
 
 ### Class options: `main.tex`

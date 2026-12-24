@@ -13,25 +13,30 @@
     \PackageWarningNoLine{researchreport}{'#1' not found, using '#2' instead}%
   \fi}
 
-% "B Nazanin" is looked up as fonts/BNazanin.ttf and fonts/BNazaninBold.ttf.
+% Files are named after the font without spaces, in either common style:
+% Vazirmatn-Regular.ttf and Vazirmatn-Bold.ttf, or BNazanin.ttf and BNazaninBold.ttf.
 \edef\rr@fafile{\noexpand\zap@space\rr@fafontname\space\noexpand\@empty}%
 \edef\rr@fafile{\rr@fafile}
-\IfFileExists{fonts/\rr@fafile.ttf}{%
-  \edef\rr@fafont{\rr@fafile.ttf}%
+\newcommand{\rr@usefontfiles}[2]{%
+  \edef\rr@fafont{#1.ttf}%
   \def\rr@faopts{Path=fonts/,AutoFakeSlant=0.2}%
-  \IfFileExists{fonts/\rr@fafile Bold.ttf}{\eappto\rr@faopts{,BoldFont=\rr@fafile Bold.ttf}}{}%
-}{%
-  \IfFontExistsTF{\rr@fafontname}
-    {\let\rr@fafont\rr@fafontname\def\rr@faopts{AutoFakeSlant=0.2}}
-    {\rr@missingfont{\rr@fafontname}{Amiri}%
-     \def\rr@fafont{Amiri-Regular.ttf}\def\rr@faopts{BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,BoldItalicFont=Amiri-BoldItalic.ttf}}%
-}
+  \IfFileExists{fonts/#2.ttf}{\eappto\rr@faopts{,BoldFont=#2.ttf}}{}}
+\IfFileExists{fonts/\rr@fafile-Regular.ttf}
+  {\rr@usefontfiles{\rr@fafile-Regular}{\rr@fafile-Bold}}
+  {\IfFileExists{fonts/\rr@fafile.ttf}
+    {\rr@usefontfiles{\rr@fafile}{\rr@fafile Bold}}
+    {\IfFontExistsTF{\rr@fafontname}
+      {\let\rr@fafont\rr@fafontname\def\rr@faopts{AutoFakeSlant=0.2}}
+      {\rr@missingfont{\rr@fafontname}{Amiri}%
+       \def\rr@fascale{1.1667}%
+       \def\rr@fafont{Amiri-Regular.ttf}\def\rr@faopts{BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,BoldItalicFont=Amiri-BoldItalic.ttf}}}}
 
-% The class is 12pt, so Persian is scaled: body 12 x 1.1667 = 14pt,
-% tables 10 x 1.2 = 12pt. English stays at 12pt and 10pt.
-\expanded{\noexpand\settextfont[\unexpanded\expandafter{\rr@faopts},Scale=1.1667]{\rr@fafont}}
+% The class is 12pt. At the default scale of 1.1667, Persian body text is 14pt and
+% table text is 12pt, beside English at 12pt and 10pt.
+\edef\rr@fatablescale{\fpeval{round(\rr@fascale*1.0286,4)}}
+\expanded{\noexpand\settextfont[\unexpanded\expandafter{\rr@faopts},Scale=\rr@fascale]{\rr@fafont}}
 \expanded{\noexpand\defpersianfont\noexpand\rr@tablepersianfont
-  [\unexpanded\expandafter{\rr@faopts},Scale=1.2]{\rr@fafont}}
+  [\unexpanded\expandafter{\rr@faopts},Scale=\rr@fatablescale]{\rr@fafont}}
 
 \IfFontExistsTF{\rr@enfontname}
   {\setlatintextfont{\rr@enfontname}}

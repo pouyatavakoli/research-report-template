@@ -21,4 +21,4 @@ Thank you for helping. Small, focused changes are easiest to review.
 
 - Internal commands start with `\rr@`. Commands for writers have plain names and are documented in `docs/GUIDE.md`.
 - `xepersian` must stay the last package loaded.
-- Do not commit fonts, or images you do not have the right to share.
+- Do not commit licensed fonts, or images you do not have the right to share.

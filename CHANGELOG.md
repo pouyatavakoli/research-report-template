@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 (24/12/2026)
+
+- Vazirmatn, a free font, is included and is the new Persian default.
+- `\reportfonts` takes an optional size: `\reportfonts[0.95]{Vazirmatn}{Times New Roman}`.
+- Font files in `fonts/` can also be named `Name-Regular.ttf` and `Name-Bold.ttf`.
+- To keep B Nazanin, set `\reportfonts{B Nazanin}{Times New Roman}` in `config/theme.tex`.
+
 ## 2.0.2 (24/12/2026)
 
 - Tables work with TeX Live 2026.

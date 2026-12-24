@@ -3,8 +3,10 @@
 % Accent colour (HTML hex) for headings, rules and caption labels. 000000 = plain black.
 \reportaccent{1F4E79}
 
-% Fonts: {Persian}{English}. Free fallbacks (Amiri, TeX Gyre Termes) are used if missing.
-\reportfonts{B Nazanin}{Times New Roman}
+% Fonts: [Persian size relative to English]{Persian}{English}.
+% Vazirmatn is free and included in fonts/. For B Nazanin, install it and use:
+% \reportfonts[1.1667]{B Nazanin}{Times New Roman}
+\reportfonts[0.95]{Vazirmatn}{Times New Roman}
 
 % What a chapter is called: {Persian}{English}. Some departments prefer بخش.
 \reportchapterword{فصل}{Chapter}

@@ -23,7 +23,7 @@ Made for literature reviews, course projects and similar academic writing. You w
 - **Themed from one file.** Change the accent colour, fonts and chapter wording in `config/theme.tex`.
 - **Any team size.** Add as many authors and roles as you need. Draft notes disappear in the final version.
 - **Ready-made components.** Figures, figure groups, tables, equations, appendices and an IEEE bibliography.
-- **Builds without licensed fonts.** Free fallbacks are used when B Nazanin or Times New Roman is missing.
+- **Free font included.** Vazirmatn comes with the template, so Persian text looks the same on every computer. Switch to B Nazanin or any other font in one line.
 - **Checked automatically.** GitHub Actions builds the PDF on every push.
 
 ## Gallery
@@ -84,7 +84,7 @@ You normally edit everything above `docs/` and nothing below it.
 ```latex
 % config/theme.tex
 \reportaccent{7A1F3D}                      % any HTML colour, 000000 for black
-\reportfonts{XB Niloofar}{Times New Roman} % {Persian}{English}
+\reportfonts{B Nazanin}{Times New Roman}  % {Persian}{English}
 \reportchapterword{بخش}{Chapter}           % what a chapter is called
 ```
 
@@ -96,4 +96,4 @@ Bug reports and improvements are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Licence
 
-The template is under the [MIT Licence](LICENSE). What you write with it is yours.
+The template is under the [MIT Licence](LICENSE). What you write with it is yours. The bundled [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font has its own free licence, the [SIL Open Font Licence](fonts/OFL.txt).
