@@ -1,0 +1,155 @@
+% xepersian, fonts and language switching. Loaded after all other packages.
+\ProvidesPackage{template/rr-language}
+\RequirePackage{xepersian}
+
+% ---------- Fonts ----------
+% Search order: fonts/ folder, installed system font, free fallback.
+\newcommand{\rr@missingfont}[2]{%
+  \ifrr@strictfonts
+    \PackageError{researchreport}{Required font '#1' not found}{See docs/GUIDE.md, "Fonts".}%
+  \else
+    \PackageWarningNoLine{researchreport}{'#1' not found, using '#2' instead}%
+  \fi}
+
+% "B Nazanin" is looked up as fonts/BNazanin.ttf and fonts/BNazaninBold.ttf.
+\edef\rr@fafile{\noexpand\zap@space\rr@fafontname\space\noexpand\@empty}%
+\edef\rr@fafile{\rr@fafile}
+\IfFileExists{fonts/\rr@fafile.ttf}{%
+  \edef\rr@fafont{\rr@fafile.ttf}%
+  \def\rr@faopts{Path=fonts/,AutoFakeSlant=0.2}%
+  \IfFileExists{fonts/\rr@fafile Bold.ttf}{\eappto\rr@faopts{,BoldFont=\rr@fafile Bold.ttf}}{}%
+}{%
+  \IfFontExistsTF{\rr@fafontname}
+    {\let\rr@fafont\rr@fafontname\def\rr@faopts{AutoFakeSlant=0.2}}
+    {\rr@missingfont{\rr@fafontname}{Amiri}%
+     \def\rr@fafont{Amiri-Regular.ttf}\def\rr@faopts{BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,BoldItalicFont=Amiri-BoldItalic.ttf}}%
+}
+
+% The class is 12pt, so Persian is scaled: body 12 x 1.1667 = 14pt,
+% tables 10 x 1.2 = 12pt. English stays at 12pt and 10pt.
+\expanded{\noexpand\settextfont[\unexpanded\expandafter{\rr@faopts},Scale=1.1667]{\rr@fafont}}
+\expanded{\noexpand\defpersianfont\noexpand\rr@tablepersianfont
+  [\unexpanded\expandafter{\rr@faopts},Scale=1.2]{\rr@fafont}}
+
+\IfFontExistsTF{\rr@enfontname}
+  {\setlatintextfont{\rr@enfontname}}
+  {\rr@missingfont{\rr@enfontname}{TeX Gyre Termes}%
+   \setlatintextfont[
+     BoldFont=texgyretermes-bold.otf,
+     ItalicFont=texgyretermes-italic.otf,
+     BoldItalicFont=texgyretermes-bolditalic.otf]{texgyretermes-regular.otf}}
+
+% Persian digits in maths need U+066A and U+066B, which some fonts (B Nazanin) lack.
+\newif\ifrr@digitsok
+\ifrr@persianmath
+  \expanded{\noexpand\newfontface\noexpand\rr@digittest
+    [\unexpanded\expandafter{\rr@faopts}]{\rr@fafont}}
+  {\rr@digittest\iffontchar\font"066A \iffontchar\font"066B \global\rr@digitsoktrue\fi\fi}
+  \ifrr@digitsok
+    \expanded{\noexpand\setdigitfont[\unexpanded\expandafter{\rr@faopts}]{\rr@fafont}}
+  \else
+    \PackageWarningNoLine{researchreport}{'\rr@fafontname' lacks maths digits, using 'Amiri'}%
+    \setdigitfont[BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf]{Amiri-Regular.ttf}
+  \fi
+\fi
+
+% Table font size; the Persian face is enlarged to 12pt.
+\newcommand{\rr@tablefonts}{%
+  \fontsize{10}{13}\selectfont
+  \let\persianfont\rr@tablepersianfont
+  \ifrr@english\else\rr@tablepersianfont\fi}
+
+% ---------- Language switching ----------
+\let\rr@xpersian\persian
+\let\rr@xlatin\latin
+\AtBeginDocument{\def\chaptername{\rr@bi{\rr@chapen}{\rr@chapfa}}}
+\newcommand{\rr@setpersian}{\rr@englishfalse\rr@xpersian}
+\newcommand{\rr@setenglish}{%
+  \rr@englishtrue\rr@xlatin
+  \def\figurename{Figure}\def\tablename{Table}}
+
+\RenewDocumentEnvironment{persian}{}{\par\rr@setpersian}{\par}
+\NewDocumentEnvironment{english}{}{\par\rr@setenglish}{\par}
+
+% Inline: \en{English words} inside Persian, \fa{متن} inside English.
+\DeclareRobustCommand{\en}[1]{\lr{#1}}
+\DeclareRobustCommand{\fa}[1]{\rl{\persianfont#1}}
+
+% ---------- Chapter headings ----------
+% Set after xepersian, which would otherwise replace them.
+\newcommand{\rr@chapterhead}[2]{%
+  {\parindent\z@\rr@startalign\normalfont\bfseries
+   #1{\huge #2\par}\nobreak\vspace{0.4em}%
+   {\color{rraccent}\rule{\linewidth}{1.2pt}\par}\nobreak\vspace{1.6em}}}
+\renewcommand{\@makechapterhead}[1]{%
+  \rr@chapterhead{{\Large\color{rraccent}\rr@chapterlabel~\thechapter\par}\nobreak\vspace{0.4em}}{#1}}
+\renewcommand{\@makeschapterhead}[1]{\rr@chapterhead{}{#1}}
+
+% \fanum{90.67}: Persian digits, always read left to right (decimals, ratios, signs).
+\DeclareRobustCommand{\fanum}[1]{\mbox{\lr{\persianfont#1}}}
+\AtBeginDocument{\pdfstringdefDisableCommands{\let\fanum\@firstofone}}
+
+% Many Persian fonts have no bullet glyph, so take it from the maths font.
+\AtBeginDocument{\renewcommand{\labelitemi}{$\bullet$}}
+
+% In right-to-left text, never split an inline formula or hyphenate a Latin word.
+\AtBeginDocument{\relpenalty=10000 \binoppenalty=10000
+  \AtBeginEnvironment{persian}{\hyphenpenalty=10000 \exhyphenpenalty=10000 }}
+
+% ---------- Contents lists and running heads keep their own direction ----------
+\DeclareRobustCommand{\rr@enentry}[1]{\lr{\rr@englishtrue#1}}
+\AtBeginDocument{%
+  \pdfstringdefDisableCommands{\let\rr@enentry\@firstofone\let\en\@firstofone\let\fa\@firstofone}%
+  \let\rr@addcontentsline\addcontentsline
+  \renewcommand{\addcontentsline}[3]{%
+    \ifrr@english
+      \rr@addcontentsline{#1}{#2}{\protect\rr@enentry{#3}}%
+    \else
+      \rr@addcontentsline{#1}{#2}{#3}%
+    \fi}%
+  \renewcommand{\chaptermark}[1]{%
+    \ifrr@english
+      \markboth{\protect\rr@enentry{\rr@chapterlabel\ \thechapter: #1}}{}%
+    \else
+      \markboth{\rr@chapterlabel\ \thechapter: #1}{}%
+    \fi}%
+}
+
+% ---------- Appendices ----------
+\let\rr@appendix\appendix
+% English appendix numbers ("B.1") are stored as one left-to-right unit so that
+% references made from Persian text do not reorder them.
+\newcommand{\rr@appnum}[1]{\ifrr@english\lr{\@Alph\c@chapter#1}\else\harfi{chapter}#1\fi}
+\renewcommand{\appendix}{%
+  \rr@appendix
+  \rr@inappendixtrue
+  \crefalias{chapter}{appendix}%
+  \renewcommand{\thechapter}{\rr@appnum{}}%
+  \renewcommand{\thesection}{\rr@appnum{.\arabic{section}}}%
+  \renewcommand{\thesubsection}{\rr@appnum{.\arabic{section}.\arabic{subsection}}}%
+  \renewcommand{\thefigure}{\rr@appnum{.\arabic{figure}}}%
+  \renewcommand{\thetable}{\rr@appnum{.\arabic{table}}}%
+  \renewcommand{\theequation}{\rr@appnum{.\arabic{equation}}}}
+
+% Full-width rule: correct for both right-to-left and left-to-right footnotes.
+\AtBeginDocument{\renewcommand{\footnoterule}{\kern-3pt\hrule\kern2.6pt}}
+
+% ---------- Persian bibliography entries (langid = {persian}) ----------
+\renewbibmacro*{begentry}{%
+  \iffieldequalstr{langid}{persian}{\leavevmode\beginR\persianfont}{}}
+\renewbibmacro*{finentry}{%
+  \finentry
+  \iffieldequalstr{langid}{persian}{\endR}{}}
+
+% The heading follows the surrounding language: Persian by default, English when
+% \printreferences is called inside the english environment.
+\newcommand{\printreferences}{%
+  \ifrr@english\def\rr@bibheading{rrbiben}\else\def\rr@bibheading{rrbibfa}\fi
+  \begin{english}
+    \printbibliography[heading=\rr@bibheading]
+  \end{english}}
+\newcommand{\rr@bibchapter}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}
+\defbibheading{rrbibfa}{\begin{persian}\rr@bibchapter{منابع}\end{persian}}
+\defbibheading{rrbiben}{\rr@bibchapter{References}}
+\endinput

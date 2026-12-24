@@ -1,0 +1,26 @@
+% !TEX program = xelatex
+% Options: final, strictfonts, persianmathdigits
+\documentclass[final]{researchreport}
+
+% While drafting, uncomment to build only your own chapters:
+% \includeonly{chapters/02-components}
+
+\begin{document}
+\makereporttitle
+% \makeenglishtitle      % optional second title page
+
+\startfrontmatter
+\input{frontmatter/abstract-fa}
+\input{frontmatter/abstract-en}
+\makelists
+
+\startmainmatter
+\include{chapters/01-introduction}
+\include{chapters/02-components}
+\include{chapters/03-english-chapter}
+
+\printreferences
+
+\appendix
+\include{appendices/a-supplement}
+\end{document}

@@ -1,0 +1,10 @@
+% Draft notes for co-authors. The class option "final" hides them all.
+\ProvidesPackage{template/rr-collab}
+\newcommand{\rr@note}[3]{%
+  \ifrr@final\else{\color{#1}\small[\textbf{\lr{#2}:} #3]}\fi}
+% \definenote{letter}{colour} creates \note<letter>, for example \noteC.
+\newcommand{\definenote}[2]{%
+  \expandafter\newcommand\csname note#1\endcsname[1]{\rr@note{#2}{#1}{##1}}}
+\definenote{A}{blue!70!black}
+\definenote{B}{red!70!black}
+\endinput

@@ -1,0 +1,38 @@
+% Page geometry, spacing, headings, headers and footers.
+\ProvidesPackage{template/rr-layout}
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage{etoolbox}
+% Wider right margin: an RTL report is bound on the right.
+\RequirePackage[right=3.5cm,left=2.5cm,top=2.5cm,bottom=2.5cm,headheight=22pt]{geometry}
+\RequirePackage{setspace}
+\onehalfspacing
+\RequirePackage{xcolor}
+\definecolor{rraccent}{HTML}{\rr@accent}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+% \rr@bi{english}{persian}: picks the text for the current language.
+\newif\ifrr@english
+\DeclareRobustCommand{\rr@bi}[2]{\ifrr@english#1\else#2\fi}
+
+% Chapter headings are in rr-language, because xepersian replaces them.
+\titleformat{\section}{\normalfont\bfseries\large\color{rraccent}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize\color{rraccent}}{\thesubsection}{1em}{}
+
+\newif\ifrr@inappendix
+\newcommand{\rr@chapterlabel}{%
+  \ifrr@inappendix\rr@bi{Appendix}{پیوست}\else\rr@bi{\rr@chapen}{\rr@chapfa}\fi}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\endinput

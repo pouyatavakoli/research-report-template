@@ -1,0 +1,80 @@
+% Title page, abstracts and front matter. Text comes from config/metadata.tex.
+\ProvidesPackage{template/rr-titlepage}
+
+% ---------- Metadata commands ----------
+\newcommand{\rr@field}[1]{%
+  \expandafter\newcommand\csname rr@#1@fa\endcsname{}%
+  \expandafter\newcommand\csname rr@#1@en\endcsname{}}
+\forcsvlist{\rr@field}{title,subtitle,university,faculty,department,course,date,authors,roles}
+\newcommand{\rr@pdfauthors}{}
+
+% \reportfield{name}{Persian value}{English value}
+\newcommand{\reportfield}[3]{%
+  \ifcsdef{rr@#1@fa}{%
+    \csdef{rr@#1@fa}{#2}\csdef{rr@#1@en}{#3}}{%
+    \PackageError{researchreport}{Unknown field '#1'}{Check config/metadata.tex.}}}
+
+% \reportauthor[id]{Persian name}{English name} : repeat once per author
+\newcommand{\reportauthor}[3][]{%
+  \gappto\rr@authors@fa{\rr@person{#2}{#1}}%
+  \gappto\rr@authors@en{\rr@person{#3}{#1}}%
+  \ifdefempty{\rr@pdfauthors}{}{\gappto\rr@pdfauthors{, }}%
+  \gappto\rr@pdfauthors{#3}}
+\newcommand{\rr@person}[2]{#1\ifblank{#2}{}{ (#2)}\par}
+
+% \reportrole{Persian role}{English role}{Persian name}{English name} : any number
+\newcommand{\reportrole}[4]{%
+  \gappto\rr@roles@fa{\rr@rolelines{#1}{#3}}%
+  \gappto\rr@roles@en{\rr@rolelines{#2}{#4}}}
+\newcommand{\rr@rolelines}[2]{\vspace{1em}{\bfseries #1\par}#2\par}
+
+\newcommand{\rr@logo}{}
+\newcommand{\universitylogo}[1]{\renewcommand{\rr@logo}{#1}}
+
+% ---------- Title page ----------
+% Prints a line only when the field has a value.
+\newcommand{\rr@line}[2]{\ifcsempty{rr@#1@#2}{}{\csuse{rr@#1@#2}\par}}
+\newcommand{\rr@titlerule}{{\color{rraccent}\rule{0.7\linewidth}{1.2pt}\par}}
+
+\newcommand{\rr@titlebody}[1]{%
+  \centering
+  \ifdefempty{\rr@logo}{}{\includegraphics[height=2.5cm]{\rr@logo}\par\vspace{1em}}%
+  {\large\rr@line{university}{#1}\rr@line{faculty}{#1}\rr@line{department}{#1}}
+  \vfill
+  \rr@titlerule
+  \vspace{1.2em}
+  {\LARGE\bfseries\color{rraccent}\csuse{rr@title@#1}\par}
+  \ifcsempty{rr@subtitle@#1}{}{\vspace{1em}{\large\csuse{rr@subtitle@#1}\par}}
+  \vspace{0.8em}
+  \rr@titlerule
+  \ifcsempty{rr@course@#1}{}{\vspace{1em}{\csuse{rr@course@#1}\par}}
+  \vfill
+  {\bfseries\rr@bi{Prepared by}{تهیه‌کنندگان}\par}
+  \csuse{rr@authors@#1}
+  \vspace{1em}
+  \csuse{rr@roles@#1}
+  \vfill
+  \csuse{rr@date@#1}\par}
+
+\newcommand{\makereporttitle}{%
+  \begin{titlepage}\begin{persian}\rr@titlebody{fa}\end{persian}\end{titlepage}}
+\newcommand{\makeenglishtitle}{%
+  \begin{titlepage}\begin{english}\rr@titlebody{en}\end{english}\end{titlepage}}
+
+% ---------- Abstract ----------
+% \begin{reportabstract}[keywords] ... \end{reportabstract} (inside persian or english)
+\NewDocumentEnvironment{reportabstract}{o}{%
+  \chapter*{\rr@bi{Abstract}{چکیده}}%
+  \addcontentsline{toc}{chapter}{\rr@bi{Abstract}{چکیده}}%
+  \markboth{}{}}{%
+  \IfValueT{#1}{\par\medskip\noindent\textbf{\rr@bi{Keywords:}{کلیدواژه‌ها:}} #1}%
+  \par}
+
+% ---------- Parts of the document ----------
+\newcommand{\startfrontmatter}{\clearpage\pagenumbering{harfi}}
+\newcommand{\makelists}{%
+  \clearpage\tableofcontents
+  \clearpage\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}\listoffigures
+  \clearpage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}\listoftables}
+\newcommand{\startmainmatter}{\clearpage\pagenumbering{arabic}}
+\endinput

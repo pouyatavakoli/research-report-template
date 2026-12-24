@@ -1,0 +1,12 @@
+{
+  "latex-workshop.latex.tools": [
+    { "name": "latexmk", "command": "latexmk", "args": ["%DOC%"] }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (XeLaTeX)", "tools": ["latexmk"] }
+  ],
+  "latex-workshop.latex.build.enableMagicComments": false,
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "editor.wordWrap": "on",
+  "files.encoding": "utf8"
+}

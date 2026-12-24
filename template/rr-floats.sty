@@ -1,0 +1,60 @@
+% Figures, tables, subfigures and equations.
+\ProvidesPackage{template/rr-floats}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,array}
+\RequirePackage[font=small,labelfont={bf,color=rraccent},labelsep=colon,skip=8pt]{caption}
+\RequirePackage{subcaption}
+\graphicspath{{figures/}}
+\def\fps@figure{htbp}
+\def\fps@table{htbp}
+% Let floats share pages with text instead of leaving gaps.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
+% \insertfigure[graphicx options]{file}{caption}{label}
+\NewDocumentCommand{\insertfigure}{O{width=0.8\linewidth} m m m}{%
+  \begin{figure}
+    \centering
+    \includegraphics[height=0.4\textheight,keepaspectratio,#1]{#2}%
+    \caption{#3}\label{#4}%
+  \end{figure}}
+
+% \begin{figuregroup}{caption}{label} \subimage... \end{figuregroup}
+\NewDocumentEnvironment{figuregroup}{m m +b}{%
+  \begin{figure}
+    \centering
+    #3\unskip
+    \caption{#1}\label{#2}%
+  \end{figure}}{}
+
+% \subimage[fraction of line width]{file}{caption}{label}
+\NewDocumentCommand{\subimage}{O{0.48} m m m}{%
+  \begin{subfigure}[t]{#1\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{#2}%
+    \caption{#3}\label{#4}%
+  \end{subfigure}\hspace{0.02\linewidth}\ignorespaces}
+
+% Column types: S = start-aligned stretch, C = centred stretch.
+% In Persian, \raggedright would push cell text to the left edge, so S uses \raggedleft.
+\newcommand{\rr@startalign}{\ifrr@english\raggedright\else\raggedleft\fi}
+\newcolumntype{S}{>{\rr@startalign\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% \begin{datatable}{columns}{caption}{label}  rows  \end{datatable}
+\NewDocumentEnvironment{datatable}{m m m +b}{%
+  \begin{table}
+    \rr@tablefonts
+    \centering
+    \caption{#2}\label{#3}%
+    \begin{tabularx}{\linewidth}{#1}
+      \toprule
+      #4
+      \bottomrule
+    \end{tabularx}
+  \end{table}}{}
+\newcommand{\tablehead}[1]{#1\\\midrule}
+\endinput

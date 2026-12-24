@@ -1,0 +1,34 @@
+\begin{persian}
+\chapter{اجزای گزارش}\label{chap:components}
+
+\section{رابطه‌ها}
+
+رابطه‌ها خودکار شماره‌گذاری می‌شوند. برای نمونه، تابع زیان در \eqnref{eq:loss} تعریف شده است:
+
+\begin{equation}
+  \mathcal{L}(\theta) = \frac{1}{N}\sum_{i=1}^{N}\bigl(y_i - f_\theta(x_i)\bigr)^2 + \lambda\lVert\theta\rVert_2^2
+  \label{eq:loss}
+\end{equation}
+
+در این رابطه $N$ تعداد نمونه‌ها و $\lambda$ ضریب منظم‌سازی است.
+
+\section{جدول‌ها}
+
+جدول‌ها در متن فارسی از راست به چپ چیده می‌شوند. اعداد \tabref{tab:results} نمایشی هستند و نتیجه هیچ آزمایشی نیستند.
+
+\begin{datatable}{SCCC}{مقایسه نمایشی سه روش}{tab:results}
+  \tablehead{روش & دقت & فراخوانی & زمان (ثانیه)}
+  روش پایه & \fanum{0.71} & \fanum{0.68} & \fanum{1.2} \\
+  روش الف & \fanum{0.80} & \fanum{0.77} & \fanum{1.9} \\
+  روش ب & \textbf{\fanum{0.86}} & \textbf{\fanum{0.84}} & \fanum{2.1} \\
+\end{datatable}
+
+\section{گروه شکل‌ها}
+
+چند تصویر مرتبط را می‌توان کنار هم گذاشت و به هرکدام جداگانه ارجاع داد؛ مانند \figref{fig:curve} و \figref{fig:bars}.
+
+\begin{figuregroup}{نمودارهای نمایشی با داده ساختگی}{fig:charts}
+  \subimage[0.46]{sample-curve}{روند کاهش زیان}{fig:curve}
+  \subimage[0.46]{sample-bars}{مقایسه روش‌ها}{fig:bars}
+\end{figuregroup}
+\end{persian}

@@ -1,0 +1,40 @@
+# Build output
+build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+/main.pdf
+
+# Fonts: many are licensed, so install them locally
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+
+# Kept on your machine only: source papers and personal notes
+/papers/
+/private/
+.env
+
+# Editors and operating systems
+.idea/
+*.swp
+*~
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory

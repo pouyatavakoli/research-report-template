@@ -1,0 +1,34 @@
+% Bibliography, hyperlinks and cross-references.
+\ProvidesPackage{template/rr-references}
+\RequirePackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\RequirePackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\RequirePackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+% Names follow the language of the text that makes the reference.
+\crefname{figure}{\rr@bi{Figure}{شکل}}{\rr@bi{Figures}{شکل‌های}}
+\Crefname{figure}{\rr@bi{Figure}{شکل}}{\rr@bi{Figures}{شکل‌های}}
+\crefname{subfigure}{\rr@bi{Figure}{شکل}}{\rr@bi{Figures}{شکل‌های}}
+\Crefname{subfigure}{\rr@bi{Figure}{شکل}}{\rr@bi{Figures}{شکل‌های}}
+\crefname{table}{\rr@bi{Table}{جدول}}{\rr@bi{Tables}{جدول‌های}}
+\Crefname{table}{\rr@bi{Table}{جدول}}{\rr@bi{Tables}{جدول‌های}}
+\crefname{equation}{\rr@bi{Equation}{رابطه}}{\rr@bi{Equations}{رابطه‌های}}
+\Crefname{equation}{\rr@bi{Equation}{رابطه}}{\rr@bi{Equations}{رابطه‌های}}
+\crefname{chapter}{\rr@bi{\rr@chapen}{\rr@chapfa}}{\rr@bi{\rr@chapen s}{\rr@chapfa{}‌های}}
+\Crefname{chapter}{\rr@bi{\rr@chapen}{\rr@chapfa}}{\rr@bi{\rr@chapen s}{\rr@chapfa{}‌های}}
+\crefname{section}{\rr@bi{Section}{بخش}}{\rr@bi{Sections}{بخش‌های}}
+\Crefname{section}{\rr@bi{Section}{بخش}}{\rr@bi{Sections}{بخش‌های}}
+\crefname{subsection}{\rr@bi{Section}{بخش}}{\rr@bi{Sections}{بخش‌های}}
+\Crefname{subsection}{\rr@bi{Section}{بخش}}{\rr@bi{Sections}{بخش‌های}}
+\crefname{appendix}{\rr@bi{Appendix}{پیوست}}{\rr@bi{Appendices}{پیوست‌های}}
+\Crefname{appendix}{\rr@bi{Appendix}{پیوست}}{\rr@bi{Appendices}{پیوست‌های}}
+\AtBeginDocument{\def\crefpairconjunction{\rr@bi{ and }{ و }}}
+\AtBeginDocument{\def\creflastconjunction{\rr@bi{ and }{ و }}}
+
+\newcommand{\figref}[1]{\cref{#1}}
+\newcommand{\tabref}[1]{\cref{#1}}
+\newcommand{\secref}[1]{\cref{#1}}
+\newcommand{\chapref}[1]{\cref{#1}}
+\newcommand{\eqnref}[1]{\cref{#1}}
+% \eqref (amsmath) gives the bare "(2.1)" form.
+\endinput

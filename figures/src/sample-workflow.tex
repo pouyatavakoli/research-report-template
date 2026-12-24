@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\input{palette}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=navy, fill=sky, rounded corners=3pt, line width=0.8pt, text=ink,
+    minimum height=1.5cm, text width=3cm, align=center},
+  go/.style={-{Stealth[length=7pt]}, draw=navy, line width=1.1pt}]
+  \node[box] (content) {\textbf{Content}\\[2pt]\small chapters, figures};
+  \node[box, below=0.7cm of content] (config) {\textbf{Settings}\\[2pt]\small title, theme};
+  \node[box, right=1.5cm of content, yshift=-1.1cm] (design) {\textbf{Design}\\[2pt]\small class, modules};
+  \node[box, right=1.5cm of design, fill=navy, text=white] (pdf) {\textbf{Report}\\[2pt]\small finished PDF};
+  \draw[go] (content.east) -- ++(0.6,0) |- ([yshift=5pt]design.west);
+  \draw[go] (config.east) -- ++(0.6,0) |- ([yshift=-5pt]design.west);
+  \draw[go] (design) -- (pdf);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[border=4pt]{standalone}
+\input{palette}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=8cm, height=4.2cm, axis lines=left, xlabel={Epoch}, ylabel={Loss},
+  xmin=0, xmax=52, ymin=0, ymax=1.1, grid=major, grid style={black!10},
+  legend style={draw=none, fill=none, at={(0.97,0.95)}, anchor=north east}, legend cell align=left]
+  \addplot[navy, line width=1.4pt, domain=0:50, samples=60] {0.92*exp(-x/11)+0.08};
+  \addlegendentry{Training}
+  \addplot[sand, line width=1.4pt, dashed, domain=0:50, samples=60] {0.82*exp(-x/13)+0.18};
+  \addlegendentry{Validation}
+\end{axis}
+\end{tikzpicture}
+\end{document}
