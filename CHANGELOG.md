@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 (24/12/2026)
+
+- Fewer overfull lines in long Persian paragraphs.
+
 ## 2.0 (24/12/2026)
 
 First public release.

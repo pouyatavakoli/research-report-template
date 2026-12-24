@@ -93,7 +93,7 @@
 \AtBeginDocument{\renewcommand{\labelitemi}{$\bullet$}}
 
 % In right-to-left text, never split an inline formula or hyphenate a Latin word.
-\AtBeginDocument{\relpenalty=10000 \binoppenalty=10000
+\AtBeginDocument{\relpenalty=10000 \binoppenalty=10000 \emergencystretch=3em
   \AtBeginEnvironment{persian}{\hyphenpenalty=10000 \exhyphenpenalty=10000 }}
 
 % ---------- Contents lists and running heads keep their own direction ----------
